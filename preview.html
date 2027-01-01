@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>AniChill — Anime, chill. (Preview)</title>
+<meta name="description" content="AniChill — stream and download anime in a clean, fast, dark app. Free APK download for Android.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #000000;
+    --surface: #101012;
+    --surface2: #17171b;
+    --stroke: rgba(255,255,255,.09);
+    --red: #D9232E;
+    --red-light: #ff4d5a;
+    --text: #ffffff;
+    --muted: #a8a8b0;
+    --dim: #6e6e78;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ambient background */
+  .glow { position: fixed; z-index: 0; pointer-events: none; filter: blur(90px); opacity: .55; border-radius: 50%; }
+  .glow.g1 { width: 460px; height: 460px; background: #D9232E; top: -190px; left: 50%; transform: translateX(-50%); opacity: .38; }
+  .glow.g2 { width: 380px; height: 380px; background: #6b1cff; top: 720px; right: -180px; opacity: .18; }
+  .glow.g3 { width: 340px; height: 340px; background: #D9232E; top: 1450px; left: -180px; opacity: .14; }
+  .noise {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
+    background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to bottom, black, transparent 60%);
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 60%);
+  }
+  main, header, footer { position: relative; z-index: 1; }
+
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: rgba(0,0,0,.68);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .nav-in { height: 66px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 19px; letter-spacing: -.3px; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 4px 16px rgba(217,35,46,.4); }
+  .brand span b { color: var(--red-light); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 16px; border-radius: 999px;
+    background: var(--red); color: #fff; font-weight: 700; font-size: 13.5px;
+    box-shadow: 0 6px 20px rgba(217,35,46,.35);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .nav-cta:hover { background: #e82935; transform: translateY(-1px); }
+  .nav-cta svg { width: 15px; height: 15px; }
+
+  /* hero */
+  .hero { padding: 58px 0 34px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 46px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    color: #ffb3b8; background: rgba(217,35,46,.13); border: 1px solid rgba(217,35,46,.35);
+    letter-spacing: .02em;
+  }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--red-light); box-shadow: 0 0 10px var(--red-light); }
+  h1 {
+    margin: 20px 0 16px; font-size: clamp(42px, 6.4vw, 72px); line-height: 1.02;
+    letter-spacing: -2.4px; font-weight: 850;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, #ff5a66 10%, #D9232E 55%, #ff8a93 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lede { color: var(--muted); font-size: 17px; max-width: 480px; margin: 0 0 28px; }
+  .cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: linear-gradient(180deg, #ef2d39, #cf1f2a);
+    padding: 15px 24px; border-radius: 16px; font-weight: 800; font-size: 16.5px; color: #fff;
+    box-shadow: 0 14px 36px rgba(217,35,46,.38), inset 0 1px 0 rgba(255,255,255,.25);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 44px rgba(217,35,46,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+  .btn-primary svg { width: 21px; height: 21px; flex: none; }
+  .btn-primary small { display: block; font-weight: 500; font-size: 11.5px; opacity: .82; margin-top: 1px; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 19px; border-radius: 16px; font-weight: 700; font-size: 14.5px; color: var(--text);
+    background: rgba(255,255,255,.05); border: 1px solid var(--stroke);
+    transition: background .15s ease;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.09); }
+  .meta-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 22px; color: var(--dim); font-size: 12.5px; font-weight: 600; }
+  .meta-row span { display: inline-flex; align-items: center; gap: 6px; }
+  .meta-row svg { width: 14px; height: 14px; color: #8f8f99; }
+
+  /* phone mock */
+  .phone-wrap { display: flex; justify-content: center; perspective: 1200px; }
+  .phone {
+    width: 268px; border-radius: 42px; padding: 10px;
+    background: linear-gradient(160deg, #2a2a30, #0d0d10 45%, #1c1c21);
+    box-shadow: 0 34px 80px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.07), 0 0 90px rgba(217,35,46,.18);
+    transform: rotateY(-8deg) rotateX(3deg);
+    transition: transform .4s ease;
+  }
+  .phone:hover { transform: rotateY(-3deg) rotateX(1deg) translateY(-4px); }
+  .screen { background: #000; border-radius: 33px; overflow: hidden; height: 520px; position: relative; border: 1px solid rgba(255,255,255,.06); }
+  .ph-notch { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 74px; height: 19px; border-radius: 999px; background: #0b0b0e; z-index: 3; border: 1px solid rgba(255,255,255,.05); }
+  .ph-head { padding: 42px 14px 8px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 15px; }
+  .ph-head b { color: var(--red-light); }
+  .ph-head .ph-ic { display: flex; gap: 7px; }
+  .ph-head .ph-ic i { width: 20px; height: 20px; border-radius: 7px; background: #1b1b20; display: block; }
+  .ph-hero {
+    margin: 6px 12px 12px; height: 158px; border-radius: 16px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(120% 120% at 85% 10%, rgba(255,120,80,.75), transparent 55%),
+      radial-gradient(90% 90% at 15% 90%, rgba(70,60,255,.7), transparent 55%),
+      linear-gradient(135deg, #2b1220, #0c1226);
+  }
+  .ph-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75), transparent 60%); }
+  .ph-hero .htag { position: absolute; top: 10px; left: 10px; font-size: 8px; font-weight: 800; letter-spacing: .08em; background: var(--red); padding: 3px 7px; border-radius: 5px; z-index: 2; }
+  .ph-hero .htitle { position: absolute; left: 11px; bottom: 9px; z-index: 2; font-weight: 800; font-size: 14px; }
+  .ph-hero .hsub { position: absolute; left: 11px; bottom: 24px; z-index: 2; font-size: 8px; color: #d6d6dd; font-weight: 600; }
+  .ph-section { display: flex; align-items: center; justify-content: space-between; padding: 4px 14px 8px; font-size: 10.5px; font-weight: 800; }
+  .ph-section span { color: var(--dim); font-weight: 600; font-size: 9px; }
+  .ph-row { display: flex; gap: 8px; padding: 0 12px 12px; }
+  .ph-card { flex: 1 0 30%; border-radius: 10px; height: 104px; position: relative; overflow: hidden; background: #17171c; }
+  .ph-card::before { content: ''; position: absolute; inset: 0; opacity: .95; }
+  .ph-card.c1::before { background: linear-gradient(160deg, #ff6b4a, #7d1f4c 55%, #14141c); }
+  .ph-card.c2::before { background: linear-gradient(160deg, #3ec6ff, #2438a8 55%, #101018); }
+  .ph-card.c3::before { background: linear-gradient(160deg, #b06bff, #5518a8 55%, #101018); }
+  .ph-card .tag { position: absolute; bottom: 6px; left: 7px; right: 7px; height: 18px; border-radius: 5px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); }
+  .ph-card .rank { position: absolute; top: 4px; left: 5px; font-size: 17px; font-weight: 900; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+  .ph-nav {
+    position: absolute; left: 10px; right: 10px; bottom: 10px; height: 46px; border-radius: 15px;
+    background: rgba(18,18,22,.94); border: 1px solid rgba(255,255,255,.07);
+    display: flex; align-items: center; justify-content: space-around;
+  }
+  .ph-nav i { width: 20px; height: 20px; border-radius: 7px; background: #2b2b33; display: block; }
+  .ph-nav i.on { background: var(--red); box-shadow: 0 0 14px rgba(217,35,46,.7); }
+
+  /* feature strip */
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 10px; }
+  .strip div {
+    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+    border: 1px solid var(--stroke); border-radius: 16px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 13.5px;
+  }
+  .strip svg { width: 19px; height: 19px; color: var(--red-light); flex: none; }
+
+  /* sections */
+  section { padding: 58px 0; }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--red-light); text-transform: uppercase; margin: 0 0 10px; }
+  h2 { font-size: clamp(27px, 4vw, 38px); line-height: 1.12; letter-spacing: -1.1px; margin: 0 0 12px; font-weight: 820; }
+  .sec-sub { color: var(--muted); font-size: 15.5px; max-width: 540px; margin: 0 0 32px; }
+
+  /* features */
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .feat {
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.018));
+    border: 1px solid var(--stroke); border-radius: var(--radius); padding: 24px 22px;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .feat:hover { transform: translateY(-3px); border-color: rgba(217,35,46,.45); }
+  .fic {
+    width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    background: rgba(217,35,46,.14); border: 1px solid rgba(217,35,46,.28); margin-bottom: 16px;
+  }
+  .fic svg { width: 23px; height: 23px; color: var(--red-light); }
+  .feat h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; letter-spacing: -.2px; }
+  .feat p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+  /* install steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: st; }
+  .step {
+    position: relative; padding: 26px 22px 22px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--stroke); overflow: hidden;
+  }
+  .step::before {
+    counter-increment: st; content: "0" counter(st);
+    position: absolute; top: 10px; right: 16px; font-size: 44px; font-weight: 900; color: rgba(255,255,255,.055); letter-spacing: -2px;
+  }
+  .step .st-ic { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .step .st-ic svg { width: 19px; height: 19px; color: #fff; }
+  .step h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+  .step p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+  /* faq */
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  details {
+    background: var(--surface); border: 1px solid var(--stroke); border-radius: 16px; overflow: hidden;
+  }
+  details summary {
+    list-style: none; cursor: pointer; padding: 17px 20px; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: "+"; font-size: 21px; line-height: 1; color: var(--red-light); font-weight: 500; transition: transform .2s ease;
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 14px; }
+
+  /* final cta */
+  .final {
+    border-radius: 28px; padding: 46px 30px; text-align: center; position: relative; overflow: hidden;
+    background:
+      radial-gradient(90% 140% at 50% 0%, rgba(217,35,46,.34), transparent 60%),
+      linear-gradient(180deg, #16161b, #0b0b0e);
+    border: 1px solid rgba(255,255,255,.09);
+  }
+  .final h2 { margin-bottom: 10px; }
+  .final p { color: var(--muted); margin: 0 auto 26px; max-width: 420px; font-size: 15px; }
+  .final .small { margin: 16px 0 0; font-size: 12px; color: var(--dim); }
+
+  footer { border-top: 1px solid rgba(255,255,255,.06); padding: 30px 0 110px; color: var(--dim); font-size: 13px; }
+  footer .foot-in { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  footer .fbrand { display: flex; align-items: center; gap: 9px; color: var(--muted); font-weight: 700; }
+  footer img { width: 26px; height: 26px; border-radius: 8px; }
+
+  /* sticky mobile bar */
+  .sticky-bar {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(0,0,0,.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  .sticky-bar a {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%; padding: 14px; border-radius: 15px; font-weight: 800; font-size: 15.5px;
+    background: linear-gradient(180deg, #ef2d39, #cf1f2a); color: #fff;
+    box-shadow: 0 10px 28px rgba(217,35,46,.35);
+  }
+  .sticky-bar a svg { width: 18px; height: 18px; }
+
+  .preview-note {
+    background: #f5c542; color: #1a1400; font-size: 12px; font-weight: 700; text-align: center; padding: 6px 12px;
+    letter-spacing: .02em;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .phone { transform: none; }
+    .feat-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .hero { padding: 38px 0 20px; }
+    .feat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .feat { padding: 18px 15px; border-radius: 18px; }
+    .feat h3 { font-size: 14.5px; }
+    .feat p { font-size: 12px; }
+    .fic { width: 38px; height: 38px; border-radius: 11px; margin-bottom: 11px; }
+    .fic svg { width: 19px; height: 19px; }
+    section { padding: 42px 0; }
+    .sticky-bar { display: block; }
+    .nav-cta { padding: 8px 13px; font-size: 12.5px; }
+    .btn-primary { width: 100%; justify-content: center; }
+    .btn-ghost { width: 100%; justify-content: center; }
+    .final { padding: 36px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="preview-note">PREVIEW — this is a design preview, not the live page yet</div>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+<div class="glow g3"></div>
+<div class="noise"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <img src="notice-welcome.png" alt="AniChill">
+      <span>Ani<b>Chill</b></span>
+    </a>
+    <a class="nav-cta" href="AniChill.apk" aria-label="Download AniChill APK">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+      Download
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><i></i> v6.6 · Latest release</span>
+        <h1>Anime,<br><em>chill.</em></h1>
+        <p class="lede">Stream and download your favourite anime in a clean, fast, dark app. Built-in player, offline episodes, no account needed.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="AniChill.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+            <span>Download AniChill<small>Android 7.0+ · 4 MB · Free</small></span>
+          </a>
+          <a class="btn-ghost" href="#install">How to install</a>
+        </div>
+        <div class="meta-row">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg> No account needed</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg> Signed official build</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg> In-app updates</span>
+        </div>
+      </div>
+
+      <div class="phone-wrap" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <div class="ph-notch"></div>
+            <div class="ph-head"><div>Ani<b>Chill</b></div><div class="ph-ic"><i></i><i></i></div></div>
+            <div class="ph-hero">
+              <span class="htag">TRENDING</span>
+              <div class="hsub">Action · Adventure · 8.7</div>
+              <div class="htitle">Top picks this week</div>
+            </div>
+            <div class="ph-section">Continue Watching <span>See all</span></div>
+            <div class="ph-row">
+              <div class="ph-card c1"><div class="tag"></div></div>
+              <div class="ph-card c2"><div class="tag"></div></div>
+              <div class="ph-card c3"><div class="tag"></div></div>
+            </div>
+            <div class="ph-section">Top 10 Today <span>See all</span></div>
+            <div class="ph-row">
+              <div class="ph-card c3"><span class="rank">1</span><div class="tag"></div></div>
+              <div class="ph-card c1"><span class="rank">2</span><div class="tag"></div></div>
+              <div class="ph-card c2"><span class="rank">3</span><div class="tag"></div></div>
+            </div>
+            <div class="ph-nav"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="strip">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="4"/><path d="M10 9l5 2-5 2V9z" fill="currentColor" stroke="none"/></svg> Built-in player</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg> Offline downloads</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg> Subtitle support</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></svg> Rich catalogue</div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <p class="eyebrow">Why AniChill</p>
+      <h2>Everything you need.<br>Nothing you don't.</h2>
+      <p class="sec-sub">A focused anime app — smooth playback, downloads that actually finish, and a clean dark interface.</p>
+      <div class="feat-grid">
+        <div class="feat">
+          <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="4"/><path d="M10 9l5 2-5 2V9z" fill="currentColor" stroke="none"/></svg></div>
+          <h3>In-app ExoPlayer</h3>
+          <p>Gestures for volume, brightness and seeking. Quality switching, audio tracks and working subtitles.</p>
+        </div>
+        <div class="feat">
+          <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div>
+          <h3>Background downloads</h3>
+          <p>Download episodes and keep going with the screen off. Paused or failed downloads resume where they stopped.</p>
+        </div>
+        <div class="feat">
+          <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg></div>
+          <h3>Subtitles that show</h3>
+          <p>Automatic format detection so SRT, ASS and VTT tracks render properly — online and offline.</p>
+        </div>
+        <div class="feat">
+          <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></svg></div>
+          <h3>Rich AniList catalogue</h3>
+          <p>Trending, Top 10 Today · Week · Month, Most Popular, Top Airing and more — with seasons and recommendations.</p>
+        </div>
+        <div class="feat">
+          <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></div>
+          <h3>Watchlist &amp; continue</h3>
+          <p>Save anime to My List and continue each series from the exact episode and second you left off.</p>
+        </div>
+        <div class="feat">
+          <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <h3>Fast &amp; lightweight</h3>
+          <p>About 4 MB, smart caching for instant episode lists, and a clean AMOLED-black design that saves battery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <p class="eyebrow">Installation</p>
+      <h2>Up and running in 30 seconds.</h2>
+      <p class="sec-sub">AniChill installs directly from this page — no store needed.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div>
+          <h3>Download the APK</h3>
+          <p>Tap the Download button and wait for <b>AniChill.apk</b> to finish downloading.</p>
+        </div>
+        <div class="step">
+          <div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Allow &amp; install</h3>
+          <p>Open the file and allow <b>Install unknown apps</b> if Android asks. Then tap Install.</p>
+        </div>
+        <div class="step">
+          <div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg></div>
+          <h3>Open AniChill</h3>
+          <p>Launch the app, pick something trending and start watching. Updates arrive in-app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Good to know.</h2>
+      <div class="faq">
+        <details open>
+          <summary>Is AniChill free?</summary>
+          <p>Yes — the app is free to download and use. No account or login is needed.</p>
+        </details>
+        <details>
+          <summary>Which Android versions are supported?</summary>
+          <p>Android 7.0 (API 24) and newer, on 64-bit (arm64) devices.</p>
+        </details>
+        <details>
+          <summary>Why does Android warn about unknown apps?</summary>
+          <p>Because the APK is downloaded directly from this page instead of an app store. The build is signed with the official AniChill key — the same key every update uses.</p>
+        </details>
+        <details>
+          <summary>How do I update?</summary>
+          <p>AniChill shows an update notice inside the app whenever a new version is out. Tap <b>Update now</b>, install the downloaded APK, and your list and progress stay intact.</p>
+        </details>
+        <details>
+          <summary>Do downloads work offline?</summary>
+          <p>Yes. Downloaded episodes play without an internet connection, including their subtitles.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-bottom: 12px;">
+    <div class="final">
+      <p class="eyebrow" style="margin-bottom:8px;">Ready when you are</p>
+      <h2>Start watching tonight.</h2>
+      <p>Download AniChill and get straight to the good part — no sign-up, no clutter.</p>
+      <a class="btn-primary" href="AniChill.apk" style="display:inline-flex;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+        <span>Download AniChill<small>Android 7.0+ · 4 MB</small></span>
+      </a>
+      <p class="small">Latest version 6.6 · signed official build</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="fbrand"><img src="notice-welcome.png" alt=""> AniChill · developed by Kira ⚡</div>
+    <div>Anime, chill. · 2027</div>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <a href="AniChill.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+    Download AniChill · 4 MB
+  </a>
+</div>
+</body>
+</html>
