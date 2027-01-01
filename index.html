@@ -62,5 +62,25 @@
 
   <footer>AniChill · developed by Kira ⚡</footer>
 </div>
+
+<script>
+(function(){
+  var ns = "kira4kamv-anichill";
+  function hit(key){
+    try { fetch("https://abacus.jasoncameron.dev/hit/" + ns + "/" + key, {cache:"no-store"}).catch(function(){}); } catch (e) {}
+  }
+  hit("site_visits");
+  document.addEventListener("click", function(e){
+    var el = e.target;
+    while (el && el !== document) {
+      if (el.tagName === "A" && (el.getAttribute("href") || "").indexOf("AniChill.apk") !== -1) {
+        hit("apk_downloads");
+        break;
+      }
+      el = el.parentNode;
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
