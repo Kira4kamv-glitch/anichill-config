@@ -1,13 +1,13 @@
 {
   "messages": [
     {
-      "id": "welcome-2027-01-01",
-      "title": "Welcome to AniChill 🎉",
-      "message": "You're on the latest version. New updates, fixes and announcements will show up here.",
+      "id": "forced-update-2027-01-01",
+      "title": "Update AniChill",
+      "message": "A new version of AniChill is available. Please install the update to keep watching.",
       "icon": "https://raw.githubusercontent.com/Kira4kamv-glitch/anichill-config/main/notice-welcome.png",
-      "action": "Download page",
-      "url": "https://kira4kamv-glitch.github.io/anichill-config/",
-      "force": false,
+      "action": "Update now",
+      "url": "https://kira4kamv-glitch.github.io/anichill-config/AniChill.apk",
+      "force": true,
       "persistent": false
     }
   ]
