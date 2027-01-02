@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://kira4kamv-glitch.github.io/anichill-config/sitemap.xml

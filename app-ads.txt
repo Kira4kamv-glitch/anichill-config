@@ -1,0 +1,13 @@
+# app-ads.txt for AniZoryo
+# ------------------------------------------------------------
+# TODO: After your Google AdMob account and app are approved,
+# replace the placeholder below with your real publisher line.
+#
+# Format:
+#   google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# Keep this file in the ROOT of the domain that is listed on your
+# Google Play / AdMob app store listing (the developer website).
+# ------------------------------------------------------------
+
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
