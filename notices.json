@@ -1,14 +1,15 @@
 {
   "messages": [
     {
-      "id": "forced-update-6.9-2027-01-02",
-      "title": "Update AniChill",
-      "message": "AniChill 6.9 is here: Hentai.tv playback works properly and Continue Watching cards now have a quick remove button. Install the update to keep watching.",
+      "id": "forced-update-7.0-2027-01-02",
+      "title": "Update to AniZoryo 7.0",
+      "message": "AniZoryo 7.0 is here: new AniZoryo name and icon, a cleaner episode list, smarter Dub availability, and Hindi Dub audio on supported anime. Install the update to keep watching.",
       "icon": "https://raw.githubusercontent.com/Kira4kamv-glitch/anichill-config/main/notice-welcome.png",
       "action": "Update now",
-      "url": "https://kira4kamv-glitch.github.io/anichill-config/AniChill.apk",
+      "url": "https://kira4kamv-glitch.github.io/anichill-config/AniZoryo.apk",
       "force": true,
-      "persistent": false
+      "persistent": false,
+      "maxVersionCode": 45
     }
   ]
 }
