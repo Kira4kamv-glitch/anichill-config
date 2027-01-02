@@ -1,9 +1,9 @@
 {
   "messages": [
     {
-      "id": "forced-update-6.6-2027-01-01",
+      "id": "forced-update-6.9-2027-01-02",
       "title": "Update AniChill",
-      "message": "AniChill 6.6 fixes the genre tiles not opening. Please install the update to keep watching.",
+      "message": "AniChill 6.9 is here: Hentai.tv playback works properly and Continue Watching cards now have a quick remove button. Install the update to keep watching.",
       "icon": "https://raw.githubusercontent.com/Kira4kamv-glitch/anichill-config/main/notice-welcome.png",
       "action": "Update now",
       "url": "https://kira4kamv-glitch.github.io/anichill-config/AniChill.apk",
